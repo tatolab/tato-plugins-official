@@ -16,7 +16,7 @@ folder.
 
 ## Plugins
 
-- **dev-plugin**: the common development plugins for working in Tatolab's repositories. See
+- **Tatolab Development** (`dev-plugin`): the common development plugins for working in Tatolab's repositories. See
   [its README](plugins/dev-plugin/README.md); `claude plugin details dev-plugin@tato-plugins-official`
   lists everything it installs.
 
