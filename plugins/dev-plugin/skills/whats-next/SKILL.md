@@ -19,6 +19,6 @@ Read-only. It suggests; the owner decides.
    of a project already under way, and preferring one that unblocks others. Finishing an open PR
    comes before starting a new issue.
 4. **Report briefly**: in flight, blocked and on what, the issue you would pick up and why, and
-   the skill that fits — `implement` for a ready issue, `plan-project` for an agreed design with
+   the skill that fits — `ship` for a ready issue (`ship-for-review` where the owner verifies), `plan-project` for an agreed design with
    no issues, `file-issue` for untracked work, `triage` for a full inbox or issues that no longer
    match the code, `explore-idea` or `grilling` when the next step is still a question.

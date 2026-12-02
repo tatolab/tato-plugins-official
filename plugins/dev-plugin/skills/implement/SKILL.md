@@ -1,11 +1,14 @@
 ---
 name: implement
-description: Build one Linear issue to an open pull request. Use when given a TAT id to implement.
+description: How one Linear issue is built, reviewed and proven to an open pull request — the shared steps that ship and ship-for-review drive. Use when given a TAT id to implement.
 ---
 
 # Implement
 
-Input: a `TAT-n` id.
+Input: a `TAT-n` id. This skill ends at an open pull request. What happens after it is the
+driving skill's: `ship` (the default) merges it on its own, `ship-for-review` stops for the owner
+to verify and merge. Called directly, carry on with `ship` once the PR is open, unless `ship`'s
+rule for when the owner verifies sends it to `ship-for-review`.
 
 1. **Load** the issue from Linear with its relations, every comment, its parent, and its project
    and milestone descriptions. A comment wins over the description where they conflict. If the
@@ -57,4 +60,4 @@ Input: a `TAT-n` id.
      - PR title: `type(scope): summary`.
 9. **Open the PR**: what changed and why, how it was tested, the proof, and notes for the owner
    (assumptions made, side findings, anything not proven). Do not move the issue's status or
-   close it — Linear does both from the PR. The owner merges.
+   close it — Linear does both from the PR. Then hand back to the driving skill.
