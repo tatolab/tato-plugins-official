@@ -1,10 +1,22 @@
 {
   "name": "dev-plugin",
-  "version": "0.4.1",
+  "displayName": "Tatolab Development",
+  "version": "0.4.2",
   "description": "Common development plugins for working in Tatolab's repositories: skills for planning and building work tracked in Linear, reviewers and domain experts, live verification, the repositories' coding rules, and the Linear MCP server they rely on.",
   "author": {
-    "name": "Tatolab"
+    "name": "Tatolab",
+    "url": "https://github.com/tatolab"
   },
   "repository": "https://github.com/tatolab/tato-plugins-official",
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/tatolab/tato-plugins-official",
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://linear.app/privacy",
+  "keywords": [
+    "tatolab",
+    "streamlib",
+    "tato-studio",
+    "linear",
+    "development"
+  ]
 }

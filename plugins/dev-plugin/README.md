@@ -1,4 +1,4 @@
-# dev-plugin
+# Tatolab Development (`dev-plugin`)
 
 The common development plugins for working in Tatolab's repositories. Install it once and every
 Tatolab repository gets the same skills, agents and MCP servers; each repository's
