@@ -32,6 +32,23 @@ Evidence counts only when it was shot on what would ship now:
   `streamlib main is still <commit>` failed because `main` moved, so build again. If `main` moves
   after that, while you are shooting, rebuild. Evidence from any other commit is not evidence.
 
+## A real install follows the dev channel
+
+A machine that verifies changes (the Mac, the Linux box, a CI runner) runs what the last merge
+released, not what stable names. Before any proof that touches an installed Tato Studio or an
+installed runtime:
+
+- **The installed app** reads its channel from `app-update-channel.json` in its config directory
+  (macOS `~/Library/Application Support/com.tatolab.tatolab/`, Linux `~/.config/com.tatolab.tatolab/`),
+  as `{"update_channel": "dev"}`. A missing file means stable, so a fresh install has to be set:
+  write the file while the app is quit, or pick **Dev** in Settings › About › Update channel. Then
+  check for updates and confirm Settings › About shows the version `https://get.tatolab.com/dev`
+  serves before you shoot.
+- **An installed runtime** comes from `curl -fsSL https://get.tatolab.com/install.sh | sh -s -- --channel dev`.
+  Without `--channel dev` the installer installs stable.
+- Name the channel and the version in the evidence. A proof shot on stable or nightly is not
+  evidence for a merge that only dev carries.
+
 ## Pick the lowest rung that proves the claim
 
 1. **Mock (browser).** Pure window changes — layout, copy, a new state's presentation.
