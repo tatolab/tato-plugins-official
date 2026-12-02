@@ -1,11 +1,12 @@
 ---
 name: ship
-description: The default way to get work done — drive an issue, a project or a natural-language ask to merged pull requests on its own, self-reviewing, verifying and merging without waiting for the owner. Use whenever asked to build, fix, change or finish something, unless the owner asks to verify and merge it themselves (ship-for-review).
+description: The default way to get work done — drive an issue, a whole project or a plain-words ask to merged pull requests on its own, self-reviewing, verifying and merging without waiting for the owner. Use whenever asked to build, fix, change, finish or work on something — a TAT-n id, a project id like P-TAT-n, a project's name, or a description of the work or project ("work on the always-live inputs project", "finish that camera stuff", "let's do the release channels work") — unless the owner asks to verify and merge it themselves (ship-for-review).
 ---
 
 # Ship
 
-Input: a `TAT-n` id, a Linear project, or a request in plain words. The work runs to merged
+Input: a `TAT-n` id, a Linear project (its `P-TAT-n` id, its name, or a description of it), or a
+request in plain words. The work runs to merged
 without the owner. `implement` says how each issue is built, reviewed and proven; this skill
 says what happens around it and after the PR opens.
 
@@ -25,8 +26,11 @@ In a project, decide per issue: the rest of the project still ships on its own.
 
 1. **Find the work.** A `TAT-n` is one issue. A project is every open issue in it, taken in
    `whats-next` order: unblocked first, earliest unfinished milestone, the one that unblocks most.
-   A request in plain words is the issue that already covers it, or a new one filed with
-   `file-issue` first; every PR names its issue.
+   Find a project named or described in plain words among team Tatolab's Linear projects by its
+   id, its name, or its description and issues; when one clearly fits, work it and say which one
+   you picked, and when two fit equally, ask once which. A request in plain words that names no
+   project is the issue that already covers it, or a new one filed with `file-issue` first; every
+   PR names its issue.
 2. **Build it** with `implement`, steps 1 to 9, to an open pull request whose gates, reviews and
    proof have passed.
 3. **Self-review the PR as it stands on GitHub**: read the whole diff against the issue's

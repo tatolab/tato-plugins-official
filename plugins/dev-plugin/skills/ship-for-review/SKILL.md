@@ -5,7 +5,8 @@ description: Drive an issue or a project to pull requests that are built, self-r
 
 # Ship for review
 
-Input: a `TAT-n` id, a Linear project, or a request in plain words. Everything runs as in `ship`,
+Input: anything `ship` takes: a `TAT-n` id, a Linear project by id, name or description, or a
+request in plain words. Everything runs as in `ship`,
 steps 1 to 5 and its rule for asking the owner, and stops where `ship` would merge.
 
 1. **Run `ship` steps 1 to 5**: find the work, build it with `implement`, self-review the PR,
