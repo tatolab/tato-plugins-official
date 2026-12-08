@@ -1,7 +1,7 @@
 {
   "name": "dev-plugin",
   "displayName": "Tatolab Development",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Common development plugins for working in Tatolab's repositories: skills for planning and building work tracked in Linear, reviewers and domain experts, live verification, the repositories' coding rules, and the Linear MCP server they rely on.",
   "author": {
     "name": "Tatolab",

@@ -23,8 +23,11 @@ expensive mistake here.
 4. **A wide mechanical migration** is sequenced expand, then migrate in batches, then contract:
    the new form beside the old, each batch green on its own, and a last issue that deletes the
    old form, blocked by every batch.
-5. **Relations.** Wire every real ordering as `blockedBy`. Copy the constraints an issue must
+5. **Superseded placeholders.** Name any placeholder the new work supersedes: a stand-in for a
+   feature a mature system does properly (OCIO, MaterialX, USD and the like). Plan its replacement
+   and removal as issues blocked by the new work, or write in the project why it stays for now.
+6. **Relations.** Wire every real ordering as `blockedBy`. Copy the constraints an issue must
    respect from the design into its Agent notes, so the issue stands alone.
-6. **Publish** in blocker-first order, then report the shape: project, each milestone with its
+7. **Publish** in blocker-first order, then report the shape: project, each milestone with its
    outcome, and its issues with their IDs and what blocks what. Name any issue you could not
    make small and any part of the design that produced no issue.
