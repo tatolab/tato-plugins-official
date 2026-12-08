@@ -31,6 +31,9 @@ yourself.
 - **Engine-model violations.** A new trait / struct / helper / module where a core
   system already covers the concern is the default-wrong move. Check the change extended
   the existing system rather than spinning up a parallel one.
+- **Superseded placeholders.** When the diff lands a system that supersedes a placeholder (a
+  stand-in for a feature a mature system does properly), the placeholder's removal is filed as a
+  blocked-by issue or done in the diff, or the issue says why it stays; missing all three is a finding.
 - **Test quality — mentally revert the fix.** For every test that claims to lock a bug
   or behavior: if the production change were reverted, would this test fail? A test that
   still passes locks nothing. Reject tests that mock half the system or swallow errors.

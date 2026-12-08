@@ -27,7 +27,10 @@ Never create, edit or comment on a GitHub issue.
 4. **Label it** exactly one of `Bug`, `Feature`, `Improvement`. A parent carries none.
 5. **Relate it.** Order between issues is a `blockedBy` / `blocks` relation, never a sentence in
    the description. A sub-issue that needs another repo's sub-issue first is blocked by it.
-6. **Write the description for a person**: a few short sentences of what and why, then
+6. **Name what it supersedes.** When the work replaces a placeholder (a stand-in for a feature a
+   mature system does properly), file the placeholder's removal blocked by it, or say in the
+   description why it stays for now.
+7. **Write the description for a person**: a few short sentences of what and why, then
    **Done means** — two to four outcomes someone could check. For a bug: symptom with the exact
    error text, what was expected, the smallest repro. Anything only an agent needs (where it
    bit in the code, ruled-out approaches, constraints copied from a design) goes last in a
@@ -42,4 +45,4 @@ Never create, edit or comment on a GitHub issue.
    ```
 
    Leave out file lists and step-by-step plans; they go stale before the issue is picked up.
-7. **Report** each ID with its project, milestone and relations, and anything you guessed.
+8. **Report** each ID with its project, milestone and relations, and anything you guessed.
