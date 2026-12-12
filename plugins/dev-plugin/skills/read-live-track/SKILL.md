@@ -1,16 +1,16 @@
 ---
 name: read-live-track
-description: Read a bounded run of objects off one track a running StreamLib stream sends to a MoQ relay through its gateway nodes, into a directory — to confirm data is actually flowing, or to get an encoded port's frames onto disk for decoding. Use to answer "are frames/samples really moving out of this port?" — after inspecting the graph, or to spot-check a port before and after a stream-code change. Wraps `tatolab-read-track`.
+description: Read a bounded run of objects off one track a running StreamLib project sends to a MoQ relay through its gateway nodes, into a directory — to confirm data is actually flowing, or to get an encoded port's frames onto disk for decoding. Use to answer "are frames/samples really moving out of this port?" — after inspecting the graph, or to spot-check a port before and after a stream-code change. Wraps `tatolab-read-track`.
 ---
 
 # read-live-track
 
-Reads a port the way any user reads one: as a MoQ subscriber at a relay. A stream sends a port off itself through the `tatolab-moq` gateway nodes — `MoqGateway` (one relay connection, one broadcast) → `MoqTrack` (one track of it) ← `MoqTrackSend` (linked from the port) — and `tatolab-read-track` is a stock subscriber that writes what it reads to files. A port no `MoqTrackSend` reads is not a track anywhere; to look at its frames on this machine, open it in a viewer instead (`open_viewer` over MCP, Tato Studio's viewer).
+Reads a port the way any user reads one: as a MoQ subscriber at a relay. A project sends a port off itself through the `tatolab-moq` gateway nodes — `MoqGateway` (one relay connection, one broadcast) → `MoqTrack` (one track of it) ← `MoqTrackSend` (linked from the port) — and `tatolab-read-track` is a stock subscriber that writes what it reads to files. A port no `MoqTrackSend` reads is not a track anywhere; to look at its frames on this machine, open it in a viewer instead (`open_viewer` over MCP, Tato Studio's viewer).
 
 ## Steps
 
 ### 1. Get the address from the live graph
-Run `inspect-live-graph` and find the stream's `MoqGateway` and `MoqTrack` nodes. The broadcast is the gateway's `broadcast` config with `.hang` appended, and the track is the `MoqTrack`'s `track` config, both cast to URL-safe characters; the relay is the gateway's `relay_url`:
+Run `inspect-live-graph` and find the project's `MoqGateway` and `MoqTrack` nodes. The broadcast is the gateway's `broadcast` config with `.hang` appended, and the track is the `MoqTrack`'s `track` config, both cast to URL-safe characters; the relay is the gateway's `relay_url`:
 ```
 gateway config {"kind": "moq-relay", "relay_url": "http://127.0.0.1:14443", "broadcast": "lab"}
 track config   {"gateway": {"node": "gateway"}, "track": "encoded_video"}
@@ -18,7 +18,7 @@ track config   {"gateway": {"node": "gateway"}, "track": "encoded_video"}
 ```
 
 ### 2. Send the port if nothing sends it yet
-Add the three gateway nodes to the stream — in its `stream.py`, or live with `add_node` and `connect` (`drive-running-stream`) — naming a relay you can reach. For a relay of the session's own, start the `moq-relay` the fixtures use: `runtime/streamlib-engine/tests/fixtures/fixture_runtime_unit.sh`'s `require_the_fixture_relay` and `start_the_fixture_relay` build and start it on `http://127.0.0.1:14443`, open to anonymous publish and subscribe. A raw-frame port carries surface ids, never pixels: chain an encoder off it and send the encoder's output. Remove the nodes you added when the read is done.
+Add the three gateway nodes to a comp of the project — in its `comps/<name>.comp.json`, or live with `add_node` and `connect` (`drive-open-project`) — naming a relay you can reach. For a relay of the session's own, start the `moq-relay` the fixtures use: `runtime/streamlib-engine/tests/fixtures/fixture_runtime_unit.sh`'s `require_the_fixture_relay` and `start_the_fixture_relay` build and start it on `http://127.0.0.1:14443`, open to anonymous publish and subscribe. A raw-frame port carries surface ids, never pixels: chain an encoder off it and send the encoder's output. Remove the nodes you added when the read is done.
 
 ### 3. Read a bounded run of objects
 ```bash
@@ -31,7 +31,7 @@ target/release/tatolab-read-track http://127.0.0.1:14443 lab.hang encoded_video 
 ### 4. Read the dump
 The directory holds one `object-NNNNNN.bin` per object, `objects.jsonl` indexing them (`index`, `group_sequence`, `starts_group`, `timestamp_ns`, `file`, `payload`), and `catalog_entry.json`, the track's entry in the broadcast's catalog when one listed it. `payload` says what each file holds:
 - **`codec_payload_of_the_hang_legacy_container`** — an encoded video or audio port: each file is one codec packet. An H.264 / H.265 track's files concatenated in index order are an Annex-B `.h264` / `.hevc` stream ffmpeg decodes (`verify-live` § Reading pixels); an Opus track's are one packet each, with no container joining them. The dump opens on a group's first object, where a decoder can start.
-- **`as_sent`** — any other port: the payload the node wrote. Decode it with the producing node's declared fields (the `tatolab.stream` Protocols and `_built_in_nodes.py`).
+- **`as_sent`** — any other port: the payload the node wrote. Decode it with the producing node's declared fields (the `tatolab.sdk` Protocols and `_built_in_nodes.py`).
 
 Interpreting it:
 - **`--count` objects written, sizes non-zero** — the port is producing.
@@ -41,4 +41,4 @@ Interpreting it:
 - **`the track … was refused`** — the broadcast is announced but does not carry that track; re-read the `MoqTrack`'s `track` off the graph.
 
 ## Notes
-- Read-only toward the stream: a subscriber never blocks the producer or disturbs its other readers. Adding the gateway nodes is the one change, and it is a graph edit like any other.
+- Read-only toward the project: a subscriber never blocks the producer or disturbs its other readers. Adding the gateway nodes is the one change, and it is a graph edit like any other.

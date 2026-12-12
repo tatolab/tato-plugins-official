@@ -1,6 +1,6 @@
 ---
 name: attach-artifact
-description: Put evidence files — decoded frames, spectrograms, graph snapshots, logs, screen recordings — at a public URL on gh-artifact.tatolab.com (the R2 bucket github-artifacts) and get the markdown that shows each one in a PR, a Linear issue or a chat, without committing binaries. Use when verify-live, verify-audio or capture-stream-evidence produce a file to attach, when someone on a phone or remote session needs to open a file that lives on this machine, or to delete an attachment once it has served. Wraps `${CLAUDE_PLUGIN_ROOT}/scripts/attach-artifact` (Infisical + wrangler).
+description: Put evidence files — decoded frames, spectrograms, graph snapshots, logs, screen recordings — at a public URL on gh-artifact.tatolab.com (the R2 bucket github-artifacts) and get the markdown that shows each one in a PR, a Linear issue or a chat, without committing binaries. Use when verify-live, verify-audio or capture-project-evidence produce a file to attach, when someone on a phone or remote session needs to open a file that lives on this machine, or to delete an attachment once it has served. Wraps `${CLAUDE_PLUGIN_ROOT}/scripts/attach-artifact` (Infisical + wrangler).
 ---
 
 # attach-artifact
