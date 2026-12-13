@@ -59,22 +59,22 @@ installed runtime:
    dropping, not-listed, starting, not-running), `?project=none|unreadable`, `?cli_link=not_linked|taken`,
    `?restart=refused`, and the screen keys
    `?layout_shape=<shape>`, `?outliner=open`, `?select=<row id>`,
-   `?open_stream=<stream id>`, `?menu=<menu>` with `?submenu=<entry>`, `?area_menu=<area id>`,
+   `?open_comp=<comp id>`, `?menu=<menu>` with `?submenu=<entry>`, `?area_menu=<area id>`,
    `?page=settings` with `?section=`, `?restart=pressed`, `?link=pressed`,
    `?sheet=new_project` with `?new_project_name=<name>` and `?new_project=browse|create`; the
    doc comment of `driveMockWindowToPreset` is the full list. A key it does not name is
    ignored without a word, so check each frame shows the state its URL asks for. The window is dark-only. Label every image **Mock**. A screen the
    presets cannot reach gets a preset in the same change.
-2. **Local-proof live (macOS).** Anything that talks to a runtime — streams appearing and going,
+2. **Local-proof live (macOS).** Anything that talks to a runtime — projects and comps appearing and going,
    graph, logs, the runtime starting and stopping with the app. `infisical run -- apps/tato-app/scripts/build-tatolab-app.sh --local-proof-test-root`
    builds a runtime unit and an app signed with the Developer ID from Infisical — the identity and
    team the installed release carries — whose machine lock, state and socket live under
    `TATOLAB_TEST_MACHINE_ROOT=/tmp/tatolab-proof`: no administrator prompt, nothing written to
    `/Library` or `/usr/local/bin`. Without the Developer ID the build stops and names what is
    missing; there is no other way to build one, so a proof never runs on a bundle signed
-   differently from what ships. Drive streams with that unit's own CLI
+   differently from what ships. Drive projects with that unit's own CLI
    (`apps/tato-app/build/streamlib/target/tatolab-runtime/bin/tatolab`, with `TATOLAB_TEST_MACHINE_ROOT` set) —
-   test-pattern streams only. `apps/tato-app/build/streamlib` keeps cargo's cache between builds, so building
+   test-pattern projects only. `apps/tato-app/build/streamlib` keeps cargo's cache between builds, so building
    again at an unchanged commit is quick. **The proof build shares the installed app's bundle id**, so
    quit the installed Tato Studio first, which stops its runtime. The proof build starts its own
    carried `tatolabd` under the test root as its child and stops it when it quits. After: quit the
@@ -125,7 +125,7 @@ installed runtime:
 
 ## Capture
 
-- Shoot into the session's scratch folder with descriptive names (`03-four-streams-running.png`),
+- Shoot into the session's scratch folder with descriptive names (`03-four-comps-running.png`),
   both themes for a visual change, and the window at its real size — not cropped to the change.
 - The packaged window cannot be driven by Playwright (its fuses turn off the inspector); capture it
   with the platform's screenshot tool — on macOS `screencapture -l <CGWindowID>` (find the id with
@@ -140,7 +140,7 @@ installed runtime:
 
 ## Audit every image
 
-Read each image with the Read tool and **describe what it shows** — the stream names, the state
+Read each image with the Read tool and **describe what it shows** — the comp and project names, the state
 words, the selected row, the log lines, the theme. "Looks fine" is banned; a reviewer must be able
 to tell from the description alone that you looked. An image that does not show the claimed state
 is a failure, not evidence. Check AA contrast on any colour the change introduced.

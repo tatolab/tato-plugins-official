@@ -67,7 +67,7 @@ container with no session audio daemon hits this, and so does a machine where `p
 
 On every platform the through-engine fixture first needs the runtime unit and the fixture venv
 (`fixture_runtime_unit.sh`). A missing unit or lend, or a fixture venv that cannot import
-`tatolab.stream` and numpy, is **77**, naming its fix: `cargo xtask build-runtime`, or delete
+`tatolab.sdk` and numpy, is **77**, naming its fix: `cargo xtask build-runtime`, or delete
 `runtime/streamlib-engine/tests/fixtures/.venv` to have it made again. A fixture venv that carries
 `tatolab.runtime`, or a `STREAMLIB_FIXTURE_VENV` that names no directory, is exit 1.
 
@@ -147,18 +147,18 @@ Things only the owner can do, asked for once, before the first run that needs th
   Recording › System Audio Recording Only › Terminal. The tap modes need it; without it they
   exit 77 as above. The first tap run may raise the prompt instead.
 - **Headphones for anything that wires the microphone to the speaker** — the
-  `tests/stream-on-runtime/test_speaker_sink.py` graph test feeds back through laptop speakers. It is marked
+  `tests/project-on-runtime/test_speaker_sink.py` graph test feeds back through laptop speakers. It is marked
   `audible_on_macos` and skipped there unless `STREAMLIB_RUN_ATTENDED_AUDIBLE_TESTS=1`.
 - **For `acoustic` and rig-only:** headphones *off*, the built-in speakers as the output, a quiet
   room, and the output volume noted in the report.
 
-**The through-engine fixture measures the stream it loaded, and no other.** It starts its own
-`tatolabd` — refusing, naming the holder, while another runtime holds the machine — loads the
-loopback stream as a project of its own with `tatolab open --play --dir`, and passes that stream's id to
-every verb, so no other stream can answer in its place. A runtime that exits before it serves its
-local API fails at `the fixture could not start its runtime`; a stream that never runs fails at
-`the loopback stream never ran — it never answered over the local API socket with every node
-Running`, with the tails of `stream_run.log` and `node.log` — both are real failures.
+**The through-engine fixture measures the project it opened, and no other.** It starts its own
+`tatolabd` — refusing, naming the holder, while another runtime holds the machine — opens the
+loopback project with `tatolab open --dir`, and passes that project's id to
+every verb, so no other project can answer in its place. A runtime that exits before it serves its
+local API fails at `the fixture could not start its runtime`; a project that never runs fails at
+`the loopback project never ran — it never answered over the local API socket with every node
+Running`, with the tails of `project_run.log` and `node.log` — both are real failures.
 
 ## Reading what came back
 

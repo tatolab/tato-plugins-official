@@ -39,7 +39,7 @@ description: How tatolab-app's window is built from the design system. Use when 
   (`apps/tato-app/src/renderer/presentation/`) with vitest tests; and the backend is the `TatolabBackend` contract with an
   Electron and a mock implementation (`apps/tato-app/src/renderer/backend/`). Extend those layers; never add a parallel
   one. A package the window bundles follows `dependencies.md`.
-- **Runtime-supplied text** (stream names, node names, log records, refusals) reaches the DOM only
+- **Runtime-supplied text** (project and comp names, node names, log records, refusals) reaches the DOM only
   through `textContent`, never `innerHTML`.
 - **The mock backend is how hard states are shown, never how behaviour is decided.** The mock
   mirrors the `TatolabBackend` contract; a mock-only behaviour the real backend lacks is a

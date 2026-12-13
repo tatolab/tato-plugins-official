@@ -11,7 +11,7 @@ shorter name; suggest a more explicit one.** Explicit beats short, always.
 
 - Encode relationship + role + direction: `FromUpstream`, `ToDownstream`, `Input`, `Output`.
 - No bare generic words: never just `Writer`, `Reader`, `Handle`, `Manager`, `State`, `ctx`, `buf`.
-- A node is one unit in a stream's graph. "Processor" is not a word in streamlib: say node.
+- A node is one unit in a comp's graph. "Processor" is not a word in streamlib: say node.
 
 Validated examples (do not shorten): `LinkOutputDataWriter`, `LinkInputDataReader`,
 `LinkInputFromUpstreamNode`, `LinkOutputToDownstreamNode`,
