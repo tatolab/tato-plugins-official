@@ -21,7 +21,10 @@ rule for when the owner verifies sends it to `ship-for-review`.
    the description and carry on with what it now means.
 4. **Branch.** Use the issue's `gitBranchName`. If the session was handed a branch, keep it and
    put the id in the PR title instead: `fix(scope): summary (TAT-n)`. Either one links the PR;
-   never write `Closes #n`.
+   never write `Closes #n`. A second working copy is a `git worktree add` of the checkout you
+   are in. Never clone a local repository with `--filter` or `--depth`: a partial clone of a
+   shallow source can fetch each missing object over `file://`, hundreds at once, until the
+   machine runs out of memory.
 5. **Build test-first at the real seams** the repo already tests through. Every commit builds.
 6. **Keep to the issue's scope.** A side finding is a note in the PR body, or a new Linear issue
    in the same project only when this work cannot land without it. A scope note forbids
