@@ -48,7 +48,7 @@ Both ends of the through-engine loop stay StreamLib on every path:
   speakers while the same strict numbers are taken. **Attended.**
 - **`--path acoustic`** — built-in speakers → air → built-in microphone, both pinned by UID so
   Camo, Wave Link or a Continuity iPhone is never what is measured. Scored with the analyser's
-  acoustic parameter set (`known_audio_signal.py analyse … --path acoustic`). **Attended.**
+  acoustic parameter set (`known_audio_signal.py analyze … --path acoustic`). **Attended.**
 
 The rig-only fixture on macOS is acoustic too — `afplay` out of the built-in speakers (which must
 be the default output), `ffmpeg -f avfoundation` in off the built-in microphone, pinned by name —
@@ -63,11 +63,12 @@ sets it on its own — ask the owner, and run it only while they listen.
 Neither fixture has a Windows arm: Windows carries no null sink, so they are **cannot-run** there
 and are reported so. Close the loop by hand with the same signal and the same analyser:
 
-1. Open a project whose comp is the fixtures' known signal source into `SpeakerSink`
-   (`audio_loopback_comp.py` is the shape), on a runtime of the session's own.
+1. Open a project whose comp is the fixtures' `known_audio_signal_source.py` into `SpeakerSink`, on
+   a runtime of the session's own. `audio_loopback_comp.py` is not the comp to use: it adds a
+   microphone named the Linux way.
 2. Record what the default output plays with WASAPI's loopback capture, outside the engine, into a
    WAV file.
-3. Score it with `known_audio_signal.py analyse`, under the strict digital thresholds.
+3. Score it with `known_audio_signal.py analyze`, under the strict digital thresholds.
 
 It plays out loud, so it is **attended**: the owner is at the machine and says so. It proves
 playback. Capture is proven by `MicrophoneSource` on a real microphone, also attended. The device

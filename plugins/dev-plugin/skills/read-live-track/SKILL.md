@@ -18,7 +18,7 @@ track config   {"gateway": {"node": "gateway"}, "track": "encoded_video"}
 ```
 
 ### 2. Send the port if nothing sends it yet
-Add the three gateway nodes to a comp of the project — in its `comps/<name>.comp.json`, or live with `add_node` and `connect` (`drive-open-project`) — naming a relay you can reach. For a relay of the session's own, start the `moq-relay` the fixtures use: `runtime/streamlib-engine/tests/fixtures/fixture_runtime_unit.sh`'s `require_the_fixture_relay` and `start_the_fixture_relay` build and start it on `http://127.0.0.1:14443`, open to anonymous publish and subscribe. A raw-frame port carries surface ids, never pixels: chain an encoder off it and send the encoder's output. Remove the nodes you added when the read is done.
+Add the three gateway nodes to a comp of the project — in its `comps/<name>.comp.json`, or live with `add_node` and `connect` (`drive-open-project`) — naming a relay you can reach. For a relay of the session's own, start the `moq-relay` the fixtures use: `runtime/streamlib-engine/tests/fixtures/fixture_runtime_unit.sh`'s `require_the_fixture_venv`, `require_the_fixture_relay` and `start_the_fixture_relay` build and start it on `http://127.0.0.1:14443`, open to anonymous publish and subscribe. A raw-frame port carries surface ids, never pixels: chain an encoder off it and send the encoder's output. Remove the nodes you added when the read is done.
 
 ### 3. Read a bounded run of objects
 ```bash

@@ -125,9 +125,10 @@ installed runtime:
    of a real build.
 5. **Windows.** On x86_64 Windows, in Git Bash: build the runtime unit from streamlib `main` with
    `cargo xtask build-runtime --release` (add `--machine-directories-under-a-test-root` for a local
-   proof), then `apps/tato-app/scripts/build-tatolab-windows-app.sh --runtime-unit <unit>
+   proof), name its commit with `git rev-parse HEAD > target/tatolab-runtime/streamlib-commit`, then `apps/tato-app/scripts/build-tatolab-windows-app.sh --runtime-unit <unit>
    [--local-proof-test-root]`, and open the `Tato Studio.exe` in the folder it prints. A proof
-   build reads `TATOLAB_TEST_MACHINE_ROOT` as on macOS and leaves the installed app alone. The
+   build reads `TATOLAB_TEST_MACHINE_ROOT` as on macOS. It writes the Start Menu's Tato Studio
+   shortcut, so afterwards remove that one, or open the installed app once to write its own. The
    installer (`--unsigned-installer`) replaces an installed Tato Studio, so run one only when the
    owner asked for that proof. `npm test` also runs on Windows, and is the proof for
    `platform/windows/`. Label **Windows**, with the Windows version. Proof that Windows opens a
@@ -141,8 +142,8 @@ installed runtime:
   with the platform's screenshot tool — on macOS `screencapture -l <CGWindowID>` (find the id with
   `osascript -e 'tell application "System Events" to id of first window of process "Tatolab"'`
   or a small `CGWindowListCopyWindowInfo` script; the terminal needs Screen Recording), on Linux
-  `gnome-screenshot -w` or `import`, on Windows PowerShell's `System.Drawing` `CopyFromScreen` over
-  the window's own rectangle (`GetWindowRect`), never the whole desktop.
+  `gnome-screenshot -w` or `import`, on Windows `PrintWindow(hwnd, hdc, 2)`, cropped to
+  `DwmGetWindowAttribute(hwnd, 9, …)`. `CopyFromScreen` also takes whatever lies over the window.
 - Never commit an image, on the PR branch or any other: it is temporary content that git keeps for
   good. Keep the images outside the repository and attach them in the conversation where you report
   the work; the PR body describes each one in words.

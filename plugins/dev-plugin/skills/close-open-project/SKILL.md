@@ -44,7 +44,7 @@ On Windows nothing sends a signal: ask the process to close, which its hidden wi
 ```powershell
 taskkill /PID (Get-Content "$env:TATOLAB_TEST_MACHINE_ROOT\tatolabd.pid")
 ```
-`The engine is shut down` in its log is the clean stop. Needing `/F` is a finding.
+In Git Bash it is `taskkill //PID`, as `/PID` becomes a path there. `The engine is shut down` in its log is the clean stop. Needing `/F` is a finding.
 
 ## Notes
 - One camera consumer per `/dev/videoN` — unloading the project that opened it is what frees the device.
