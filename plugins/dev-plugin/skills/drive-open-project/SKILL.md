@@ -39,7 +39,17 @@ export TATOLAB_TEST_MACHINE_ROOT="$(mktemp -d /tmp/tl-XXXXXX)"
 ```
 The pid and, once it ends, the exit status land in files, because a later Bash call cannot `wait` on a process an earlier one started.
 
-- The test-only build moves the machine lock, the state directory and the runtime directory — the local API socket among them — under `TATOLAB_TEST_MACHINE_ROOT`, so it runs beside the machine's runtime and re-loads none of its recorded projects. Keep the root short, under `/tmp`: socket paths must stay under 104 bytes.
+On Windows, in PowerShell, with the same build:
+
+```powershell
+$root = (New-Item -ItemType Directory "$env:TEMP\t$(Get-Random -Maximum 9999)").FullName
+$env:TATOLAB_TEST_MACHINE_ROOT = $root; $env:TATOLAB_TEST_LOOPBACK_HTTP_PORT = "14446"
+$tatolabd = Start-Process target\tatolab-runtime\bin\tatolabd.exe -PassThru -WindowStyle Hidden `
+  -RedirectStandardOutput "$root\tatolabd.out.log" -RedirectStandardError "$root\tatolabd.log"
+$tatolabd.Id | Set-Content "$root\tatolabd.pid"
+```
+
+- The test-only build moves the machine lock, the state directory and the runtime directory — the local API socket among them — under `TATOLAB_TEST_MACHINE_ROOT`, so it runs beside the machine's runtime and re-loads none of its recorded projects. Keep the root short, under `/tmp`: socket paths must stay under 104 bytes. On Windows the local API is a named pipe, and a short root keeps its iceoryx2 names within their limit.
 - A test build never binds the machine's loopback HTTP port, 4446: it binds `TATOLAB_TEST_LOOPBACK_HTTP_PORT`, and on Linux binds none without it. Pick a free port when another session runtime holds 14446. It runs no relay; a project that sends a port dials the relay its `MoqGateway` names (`read-live-track`).
 - Drive it with its own `tatolab`, `target/tatolab-runtime/bin/tatolab` — an installed `tatolab` on PATH is a release build and reaches the machine's runtime instead. It refuses to run without `TATOLAB_TEST_MACHINE_ROOT`, and only reaches this runtime with the same value. Shell state does not persist between Bash calls, so set it on every call that runs a verb.
 - Set every project setting on `tatolabd`, not on `tatolab open`: the runtime loads a project and starts its node interpreters with its own environment, never the caller's (`STREAMLIB_CAMERA_DEVICE=/dev/videoN target/tatolab-runtime/bin/tatolabd …`).

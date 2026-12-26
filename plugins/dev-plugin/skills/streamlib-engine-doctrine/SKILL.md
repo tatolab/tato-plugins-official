@@ -40,9 +40,12 @@ Conventions:
   `[patch.crates-io]`.
 - Rustdoc: public items get a one-line doc; no ASCII diagrams in doc comments; use intra-doc
   ``[`Type`]`` links; `cargo doc -p streamlib --no-deps` stays warning-free.
-- Platform dirs are conditionally compiled — `core/` is platform-agnostic, `apple/` and `linux/`
-  are per-platform. Never put a `#[cfg]` inside a platform-specific directory.
-- macOS / Apple-path changes merge only with the `Build (macOS)` CI lane green in the
-  merge queue, which runs it on every change before it lands; pull requests do not. That
-  lane is the gate; a cross-compile from Linux is not, because it stops in a
-  dependency's build script that needs Apple's compiler and SDK.
+- Platform dirs are conditionally compiled — `core/` is platform-agnostic; `apple/`, `linux/` and
+  `windows/` are per-platform, and `linux_and_windows…` modules hold what those two share. Never
+  put a `#[cfg]` inside a platform-specific directory.
+- Windows is a supported floor: a change builds there too. `cargo xtask
+  check-workspace-compiles-for-windows` checks it from Linux, and CI's `Compile (Windows)` job
+  runs it on every pull request. A new Unix call needs its Windows arm in the same change.
+- No CI lane covers macOS while its jobs are switched off in `.github/workflows/ci.yml`. A
+  cross-compile from Linux is no proof, because it stops in a dependency's build script that needs
+  Apple's compiler and SDK. An Apple-path change says in its PR whether it was built on a Mac.

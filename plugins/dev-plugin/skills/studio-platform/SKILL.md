@@ -1,6 +1,6 @@
 ---
 name: studio-platform
-description: The platform doctrine for tatolab-app: where platform code lives and how macOS and Linux are both proven. Use when editing the main process, preload, native code, resources, packaging or scripts in tatolab-app.
+description: The platform doctrine for tatolab-app: where platform code lives and how macOS, Linux and Windows are each proven. Use when editing the main process, preload, native code, resources, packaging or scripts in tatolab-app.
 ---
 
 # Platform layer
@@ -12,10 +12,10 @@ description: The platform doctrine for tatolab-app: where platform code lives an
   its doc. No `process.platform` or `os.platform()` outside `platform/` —
   ESLint (`eslint.config.js`) enforces it.
 - **Extend the platform seam, never bypass it.** A new OS mechanism (a service-manager call, a
-  path) is a new item on both modules or a new method on the existing interface — never a
+  path) is a new item on all three modules or a new method on the existing interface — never a
   `spawn` in shared code, never a second way to start the runtime.
-- **Both platform modules load and test on either OS**: they import nothing that exists on only
-  one, and reach the OS through injected seams, so `npm test` runs both everywhere. The app has no
+- **Every platform module loads and tests on every OS**: they import nothing that exists on only
+  one, and reach the OS through injected seams, so `npm test` runs all three everywhere. The app has no
   native piece of its own.
 - **Every OS side effect is injected.** Starting the carried runtime, `SMAppService` and the
   filesystem roots reach the code through a seam a test fakes. A test that would start a real
@@ -41,7 +41,8 @@ description: The platform doctrine for tatolab-app: where platform code lives an
   with a stated reason (each one is something the hardened runtime otherwise refuses). A
   packaging, bundle or release change carries a signed `apps/tato-app/scripts/build-tatolab-app.sh` build of its
   branch whose `apps/tato-app/scripts/verify-tatolab-app-bundle.sh` check passes, and a Linux packaging change a
-  `apps/tato-app/scripts/build-tatolab-linux-app.sh` run on x86_64 Linux.
+  `apps/tato-app/scripts/build-tatolab-linux-app.sh` run on x86_64 Linux, and a Windows one a
+  `apps/tato-app/scripts/build-tatolab-windows-app.sh` run on x86_64 Windows.
 - **Privacy prompts follow the app.** TCC attributes the runtime's camera and microphone use to
   Tatolab.app, whose login item it is. A protected resource the runtime reads needs its usage
   string in `apps/tato-app/packaging/macos/Info.plist` and, where the hardened runtime gates it, the entitlement
@@ -55,7 +56,7 @@ description: The platform doctrine for tatolab-app: where platform code lives an
   Projects window with no setup screen. The tray menu is the status line · Open Tato Studio ·
   Check for Updates… (a packaged app) · Quit Tato Studio. An update installs only when the person
   chooses it. Changing any of these is a decision.
-- **macOS changes are proven on macOS, Linux changes on Linux.** A Mac cannot run the Linux module
+- **macOS changes are proven on macOS, Linux changes on Linux, Windows changes on Windows.** A Mac cannot run the Linux module
   against a real Linux desktop; an x86_64 Linux machine or an `ubuntu:22.04` container is the
   gate for it. Linux proof without a Linux machine runs in a container and is labelled so (a
   runtime stand-in is named a stand-in).

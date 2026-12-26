@@ -58,6 +58,21 @@ so it is **always attended** there.
 rig-only fixture refuse with 77 unless `STREAMLIB_RUN_ATTENDED_AUDIBLE_TESTS=1`. A session never
 sets it on its own — ask the owner, and run it only while they listen.
 
+### On Windows
+
+Neither fixture has a Windows arm: Windows carries no null sink, so they are **cannot-run** there
+and are reported so. Close the loop by hand with the same signal and the same analyser:
+
+1. Open a project whose comp is the fixtures' known signal source into `SpeakerSink`
+   (`audio_loopback_comp.py` is the shape), on a runtime of the session's own.
+2. Record what the default output plays with WASAPI's loopback capture, outside the engine, into a
+   WAV file.
+3. Score it with `known_audio_signal.py analyse`, under the strict digital thresholds.
+
+It plays out loud, so it is **attended**: the owner is at the machine and says so. It proves
+playback. Capture is proven by `MicrophoneSource` on a real microphone, also attended. The device
+seam's logic is proven by the engine's own tests on Windows, which need no sound card.
+
 ## Preflight — cannot-run is an answer, never a pass
 
 On Linux both fixtures gate on `virtual_audio_device.sh check` and **exit 77** when no PipeWire
@@ -299,7 +314,7 @@ without its label invites it to be read as though it were.
 
 - **Mode**: through-engine | rig-only | through-engine + rig-only (failure triage)
 - **Fixture**: `verify_audio_loopback.sh` | `e2e_audio_loopback.sh`
-- **Path**: null-sink monitor (Linux) | `tap-muted` | `tap-audible` | `acoustic` (macOS)
+- **Path**: null-sink monitor (Linux) | `tap-muted` | `tap-audible` | `acoustic` (macOS) | WASAPI loopback of the default output (Windows)
 - **Owner heard it**: n/a — silent path | yes — <what they heard: the tone, six beeps> | no — <why>
 - **Injected fault**: none | `silence` | `drop` | `gain`
 - **Backend probed** (macOS): `<the probe line, audio_backend=coreaudio>` · runtime unit rebuilt with
