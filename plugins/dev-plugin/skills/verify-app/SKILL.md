@@ -1,6 +1,6 @@
 ---
 name: verify-app
-description: Prove a change to Tatolab.app works the way a person meets it — the window, the tray, the runtime the app runs as its child, the tatolab link — with labelled screenshots (Live, Linux, Mock) and a written description of each. Use before claiming any visible or machine-facing change done, when the owner asks to see the app, or to audit a PR's claimed evidence.
+description: Prove a change to Tatolab.app works the way a person meets it — the window, the tray, the runtime the app runs as its child, the tatolab link — with labelled screenshots (Live, Linux, Windows, Mock) and a written description of each. Use before claiming any visible or machine-facing change done, when the owner asks to see the app, or to audit a PR's claimed evidence.
 ---
 
 # verify-app — done means seen
@@ -39,7 +39,8 @@ released, not what stable names. Before any proof that touches an installed Tato
 installed runtime:
 
 - **The installed app** reads its channel from `app-update-channel.json` in its config directory
-  (macOS `~/Library/Application Support/com.tatolab.tatolab/`, Linux `~/.config/com.tatolab.tatolab/`),
+  (macOS `~/Library/Application Support/com.tatolab.tatolab/`, Linux `~/.config/com.tatolab.tatolab/`,
+  Windows `%APPDATA%\com.tatolab.tatolab\`),
   as `{"update_channel": "dev"}`. A missing file means stable, so a fresh install has to be set:
   write the file while the app is quit, or pick **Dev** in Settings › About › Update channel. Then
   check for updates and confirm Settings › About shows the version `https://get.tatolab.com/dev`
@@ -122,6 +123,16 @@ installed runtime:
    stand-ins in `apps/tato-app/scripts/verify/linux-stand-ins/`.
    The carried runtime running as the app's child is proven only by a packaged `.deb` or AppImage
    of a real build.
+5. **Windows.** On x86_64 Windows, in Git Bash: build the runtime unit from streamlib `main` with
+   `cargo xtask build-runtime --release` (add `--machine-directories-under-a-test-root` for a local
+   proof), name its commit with `git rev-parse HEAD > target/tatolab-runtime/streamlib-commit`, then `apps/tato-app/scripts/build-tatolab-windows-app.sh --runtime-unit <unit>
+   [--local-proof-test-root]`, and open the `Tato Studio.exe` in the folder it prints. A proof
+   build reads `TATOLAB_TEST_MACHINE_ROOT` as on macOS. It writes the Start Menu's Tato Studio
+   shortcut, so afterwards remove that one, or open the installed app once to write its own. The
+   installer (`--unsigned-installer`) replaces an installed Tato Studio, so run one only when the
+   owner asked for that proof. `npm test` also runs on Windows, and is the proof for
+   `platform/windows/`. Label **Windows**, with the Windows version. Proof that Windows opens a
+   download without a warning needs a signed build.
 
 ## Capture
 
@@ -131,7 +142,8 @@ installed runtime:
   with the platform's screenshot tool — on macOS `screencapture -l <CGWindowID>` (find the id with
   `osascript -e 'tell application "System Events" to id of first window of process "Tatolab"'`
   or a small `CGWindowListCopyWindowInfo` script; the terminal needs Screen Recording), on Linux
-  `gnome-screenshot -w` or `import`.
+  `gnome-screenshot -w` or `import`, on Windows `PrintWindow(hwnd, hdc, 2)`, cropped to
+  `DwmGetWindowAttribute(hwnd, 9, …)`. `CopyFromScreen` also takes whatever lies over the window.
 - Never commit an image, on the PR branch or any other: it is temporary content that git keeps for
   good. Keep the images outside the repository and attach them in the conversation where you report
   the work; the PR body describes each one in words.
@@ -156,7 +168,7 @@ and the running runtime's build id (or "no runtime: Mock / Linux stand-in only")
 
 | what | label | image | shows |
 |---|---|---|---|
-| <the claim> | Mock / Live (local proof) / Live / Linux | <file name, as attached in the conversation> | <the description> |
+| <the claim> | Mock / Live (local proof) / Live / Linux / Windows | <file name, as attached in the conversation> | <the description> |
 
 Found and fixed while shooting: <anything the run surfaced, with the proof of the fix> (or "nothing").
 Not covered: <what this evidence does not prove, and why> (or "nothing").

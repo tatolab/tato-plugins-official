@@ -40,6 +40,12 @@ fi
 A present `tatolabd.exit` means it already ended, and its pid may since name another process — so it is signalled only while it has not exited and the pid is still a `tatolabd`.
 Wait up to ~15 s for `$TATOLAB_TEST_MACHINE_ROOT/tatolabd.exit` to appear and read the exit status it holds: `0` is a clean stop; `124` means its watchdog abandoned a project's teardown; a runtime that needs `kill -9` is a finding, not a flake. Then delete its `TATOLAB_TEST_MACHINE_ROOT`.
 
+On Windows nothing sends a signal: ask the process to close, which its hidden window answers with the same shutdown, and never pass `/F`:
+```powershell
+taskkill /PID (Get-Content "$env:TATOLAB_TEST_MACHINE_ROOT\tatolabd.pid")
+```
+In Git Bash it is `taskkill //PID`, as `/PID` becomes a path there. `The engine is shut down` in its log is the clean stop. Needing `/F` is a finding.
+
 ## Notes
 - One camera consumer per `/dev/videoN` — unloading the project that opened it is what frees the device.
 - A runtime refuses to close nothing: `close` of a project that is not open, or `rm` of a project it does not hold, is refused, naming the projects it does hold.

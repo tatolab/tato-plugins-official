@@ -59,6 +59,15 @@ ffmpeg -hide_banner -loglevel error -nostdin -f h264 -i <dir>/encoded.h264 -fps_
 ### On macOS
 The same reader, the same decode, the same audit and PSNR scoring. What doesn't carry over is the capture rig: there is no V4L2, vivid or v4l2loopback on macOS, the camera is AVFoundation, and the `/dev/videoN` probes and V4L2 fixtures are Linux-only. Drive a macOS run with the `tatolab new` scaffold, launched as below.
 
+### On Windows
+The same reader, the same decode, the same audit. Run it on the Windows machine itself, whose graphics card the run is about: a cross-compile from Linux proves nothing past compiling.
+
+- **Build and run**: `cargo xtask build-runtime` in the checkout, under Git Bash or PowerShell, lays out `target\tatolab-runtime\bin\tatolabd.exe` and `tatolab.exe`. Start and end a runtime of the session's own as `drive-open-project` and `close-open-project` say for Windows. A checkout needs `git config core.longpaths true`. Without a Python from uv, `python3` there can be the Microsoft Store's stub: use the fixture venv's `.venv/Scripts/python.exe`.
+- **Fixtures**: the V4L2 ones are Linux's. Drive a run with the `tatolab new` scaffold and `tatolab-testpattern`. A camera is opened through Media Foundation by the `device_id` the Camera node lists, and only with the owner's yes.
+- **Venvs**: a project's interpreter is `.venv\Scripts\python.exe`.
+- **What to read besides the log gates**: `Display` event 4101 in the System event log is a graphics driver Windows reset, and any one since the run began fails it (`Get-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Display'; Id=4101; StartTime=$runBegan} -ErrorAction SilentlyContinue`, which prints nothing when there was none). After the runtime ends, no `python.exe` of the project may be left.
+- **Say which card and which Windows ran it.** The GTX 1080 on Windows 10 proves compatibility and has no frame rate target. A claim about speed, or about TensorRT, which that card cannot run, needs the RTX 3090 booted into Windows.
+
 ### Naming the camera
 The camera is the `tatolab-camera` package, never a built-in: a project imports `from tatolab.camera import CameraSource`, and its project's venv holds the checkout's `packages/tatolab-camera` (`VIRTUAL_ENV=<dir>/.venv uv pip install packages/tatolab-camera`). A project opens the camera its `CameraSource` `device_id` config names (`comp_builder.add(CameraSource, config={"device_id": "/dev/videoN"})`), else the first one found. `STREAMLIB_CAMERA_DEVICE` is read only by the runtime-backed camera tests' project (`tests/project-on-runtime/camera_under_test.py`), never by the engine, and a project reads the runtime's environment, never `tatolab open`'s — so set it on the `tatolabd` the project loads into.
 
